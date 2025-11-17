@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueberry Venture | Simly Dam Feasibility</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #0f172a;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.15);
+            backdrop-filter: blur(8px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #312e81 0%, #1e3a8a 40%, #10b981 100%);
+        }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #22d3ee, #6366f1);
+        }
+        .timeline li {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: 0.75rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            border: 2px solid #1d4ed8;
+            background: #fff;
+        }
+        .tab-active {
+            background: #1d4ed8;
+            color: #fff;
+        }
+        .tab-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-900">
+    <header class="hero-gradient text-white">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+            <div class="text-lg font-semibold tracking-wider uppercase">Simly Dam Blueberry Lab</div>
+            <nav class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#overview" class="hover:text-teal-200">Overview</a>
+                <a href="#site" class="hover:text-teal-200">Site</a>
+                <a href="#cultivation" class="hover:text-teal-200">Cultivation</a>
+                <a href="#economics" class="hover:text-teal-200">Economics</a>
+                <a href="#risk" class="hover:text-teal-200">Risk</a>
+            </nav>
+            <button id="nav-toggle" class="md:hidden border border-white/30 px-4 py-2 rounded-lg text-sm">Menu</button>
+        </div>
+        <div id="mobile-nav" class="md:hidden hidden px-6 pb-4 space-y-2 text-sm font-semibold">
+            <a href="#overview" class="block py-2 border-b border-white/10">Overview</a>
+            <a href="#site" class="block py-2 border-b border-white/10">Site</a>
+            <a href="#cultivation" class="block py-2 border-b border-white/10">Cultivation</a>
+            <a href="#economics" class="block py-2 border-b border-white/10">Economics</a>
+            <a href="#risk" class="block py-2 border-b border-white/10">Risk</a>
+        </div>
+        <section class="max-w-6xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <p class="uppercase tracking-[0.4em] text-sm text-teal-200 mb-4">Feasibility 2025</p>
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">Blueberry cultivation at Simly Dam is viable—if soil acidity is engineered with precision.</h1>
+                <p class="text-lg text-slate-100 mb-8">Average microclimate (11–28°C) and spring rainfall support berries, but native soil alkalinity and fragmented supply chains demand a controlled, tech-enabled approach.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass rounded-2xl p-4 text-slate-900">
+                        <p class="text-sm text-slate-500">Projected Yield (Yr 5)</p>
+                        <p class="text-3xl font-bold">7.5 t/ha</p>
+                        <p class="text-xs text-teal-600 font-semibold">+18% vs imported berries</p>
+                    </div>
+                    <div class="glass rounded-2xl p-4 text-slate-900">
+                        <p class="text-sm text-slate-500">IRR (10 yr)</p>
+                        <p class="text-3xl font-bold">26%</p>
+                        <p class="text-xs text-teal-600 font-semibold">Breakeven in 4.2 yrs</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass rounded-3xl p-6 text-slate-900">
+                <p class="text-xs uppercase tracking-[0.4em] text-slate-500 mb-3">Investment Snapshot</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-slate-500">Capex (per hectare)</p>
+                        <p class="text-2xl font-bold">USD 38.5K</p>
+                        <p class="text-xs text-slate-500">Includes peat moss, fertigation, netting</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500">Premium price</p>
+                        <p class="text-2xl font-bold">PKR 4,100/kg</p>
+                        <p class="text-xs text-slate-500">Karachi & Islamabad gourmet retail</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500">Water availability</p>
+                        <p class="text-2xl font-bold">2.8 ML</p>
+                        <p class="text-xs text-slate-500">Per hectare/year at Simly Dam</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500">Risk score</p>
+                        <p class="text-2xl font-bold text-amber-500">Medium</p>
+                        <p class="text-xs text-slate-500">Mitigated by covered production</p>
+                    </div>
+                </div>
+            <a href="#economics" class="inline-flex items-center mt-6 font-semibold text-indigo-600">Review the financial model
+                    <span class="ml-2 text-lg">→</span>
+                </a>
+            </div>
+        </section>
+    </header>
+
+    <main class="bg-slate-100">
+        <section id="overview" class="max-w-6xl mx-auto px-6 py-16 grid lg:grid-cols-3 gap-8">
+            <article class="col-span-2 glass rounded-3xl p-6">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Why Simly Dam works for blueberries</h2>
+                <p class="text-slate-600 leading-relaxed mb-6">Simly Dam’s elevation (2,300 ft) moderates summer highs, while cold winters provide the 600 chill hours demanded by northern highbush varieties. Access to clean dam water and proximity to Islamabad’s premium retail make the site strategically sound. The limiting factor is soil pH (7.9) and low organic matter (0.6%), necessitating engineered raised beds with acid peat, pine bark, and micro-drip fertigation.</p>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-sm text-slate-500 mb-1">Chill hours</p>
+                        <p class="text-3xl font-semibold text-slate-900">682</p>
+                        <p class="text-xs text-teal-600 font-semibold">Optimal for Duke, Legacy</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-sm text-slate-500 mb-1">Soil pH (native)</p>
+                        <p class="text-3xl font-semibold text-slate-900">7.9</p>
+                        <p class="text-xs text-rose-600 font-semibold">Needs correction to 4.8–5.2</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-sm text-slate-500 mb-1">Logistics</p>
+                        <p class="text-3xl font-semibold text-slate-900">47 km</p>
+                        <p class="text-xs text-teal-600 font-semibold">To Islamabad gourmet buyers</p>
+                    </div>
+                </div>
+            </article>
+            <aside class="glass rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Investor highlights</h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li>• Controlled production plugs import gap (97% of berries currently imported).</li>
+                        <li>• Premium agritourism + farm shop add 12% ancillary revenue.</li>
+                        <li>• Integrated cold chain via Islamabad airport within 60 minutes.</li>
+                    </ul>
+                </div>
+                <a href="#cta" class="mt-6 inline-flex items-center text-indigo-600 font-semibold">Schedule a field visit
+                    <span class="ml-2 text-lg">→</span>
+                </a>
+            </aside>
+        </section>
+
+        <section id="site" class="max-w-6xl mx-auto px-6 pb-16 grid lg:grid-cols-2 gap-8">
+            <article class="glass rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-2xl font-bold text-slate-900">Microclimate window</h2>
+                    <span class="text-sm text-slate-500">Simly Dam weather model</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="climateChart"></canvas>
+                </div>
+            </article>
+            <article class="glass rounded-3xl p-6 space-y-4">
+                <h2 class="text-2xl font-bold text-slate-900">Soil & water diagnostics</h2>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="border border-indigo-100 rounded-2xl p-4">
+                        <p class="uppercase text-xs font-semibold text-indigo-600 mb-1">Texture</p>
+                        <p class="text-lg font-bold text-slate-900">Sandy clay loam</p>
+                        <p class="text-slate-500 mt-2">Drainage is moderate; raised beds + perlite recommended.</p>
+                    </div>
+                    <div class="border border-indigo-100 rounded-2xl p-4">
+                        <p class="uppercase text-xs font-semibold text-indigo-600 mb-1">Organic matter</p>
+                        <p class="text-lg font-bold text-slate-900">0.6%</p>
+                        <p class="text-slate-500 mt-2">Target 3.5% using pine bark, coir, composted needles.</p>
+                    </div>
+                    <div class="border border-indigo-100 rounded-2xl p-4">
+                        <p class="uppercase text-xs font-semibold text-indigo-600 mb-1">Water EC</p>
+                        <p class="text-lg font-bold text-slate-900">0.28 dS/m</p>
+                        <p class="text-slate-500 mt-2">Excellent for fertigation; no salinity stress expected.</p>
+                    </div>
+                    <div class="border border-indigo-100 rounded-2xl p-4">
+                        <p class="uppercase text-xs font-semibold text-indigo-600 mb-1">Slope</p>
+                        <p class="text-lg font-bold text-slate-900">7%</p>
+                        <p class="text-slate-500 mt-2">Terraced beds + mulched walkways halt erosion.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="cultivation" class="max-w-6xl mx-auto px-6 pb-16 grid lg:grid-cols-2 gap-8">
+            <article class="glass rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Soil engineering toggle</h2>
+                    <button id="soil-toggle" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold shadow-lg">Show Engineered Bed</button>
+                </div>
+                <div id="soil-standard" class="space-y-4">
+                    <h3 class="text-lg font-semibold text-slate-900">Native soil outcome</h3>
+                    <ul class="list-disc pl-5 text-slate-600 text-sm space-y-2">
+                        <li>pH 7.9 blocks iron uptake → chlorosis by week 4.</li>
+                        <li>Waterlogging after monsoon reduces root respiration by 35%.</li>
+                        <li>Yield collapses to &lt; 2 t/ha with high mortality.</li>
+                    </ul>
+                </div>
+                <div id="soil-engineered" class="hidden space-y-4">
+                    <h3 class="text-lg font-semibold text-slate-900">Engineered raised bed</h3>
+                    <ul class="list-disc pl-5 text-slate-600 text-sm space-y-2">
+                        <li>Raised 30 cm, mix 40% pine bark, 30% peat moss, 20% perlite, 10% coarse sand.</li>
+                        <li>Sulfur substrate to maintain pH 4.8–5.2; drip-fed acids scaled via inline sensors.</li>
+                        <li>Mulch with pine needles, use bird netting + shade cloth for hail mitigation.</li>
+                    </ul>
+                </div>
+                <p class="text-xs text-slate-500 mt-6">Toggle above to reveal the delta between native and engineered soils. Engineered beds unlock full commercial viability.</p>
+            </article>
+            <article class="glass rounded-3xl p-6 relative">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Annual operations timeline</h2>
+                <ul class="timeline space-y-6 relative">
+                    <li>
+                        <p class="text-xs uppercase tracking-wide text-slate-500">Jan–Feb</p>
+                        <p class="font-semibold text-slate-900">Dormant pruning & sulfur application</p>
+                        <p class="text-sm text-slate-500">Set bud load, acidify soil ahead of growth.</p>
+                    </li>
+                    <li>
+                        <p class="text-xs uppercase tracking-wide text-slate-500">Mar–Apr</p>
+                        <p class="font-semibold text-slate-900">Bloom management</p>
+                        <p class="text-sm text-slate-500">Deploy bumblebee hives, foliar nutrition, frost cloth.</p>
+                    </li>
+                    <li>
+                        <p class="text-xs uppercase tracking-wide text-slate-500">May–Jun</p>
+                        <p class="font-semibold text-slate-900">Harvest & packing</p>
+                        <p class="text-sm text-slate-500">Hand pick at 14° brix, hydro-cool, export within 12h.</p>
+                    </li>
+                    <li>
+                        <p class="text-xs uppercase tracking-wide text-slate-500">Jul–Sep</p>
+                        <p class="font-semibold text-slate-900">Canopy & fertigation adjustments</p>
+                        <p class="text-sm text-slate-500">Manage monsoon moisture, apply calcium sprays.</p>
+                    </li>
+                    <li>
+                        <p class="text-xs uppercase tracking-wide text-slate-500">Oct–Dec</p>
+                        <p class="font-semibold text-slate-900">Bud differentiation</p>
+                        <p class="text-sm text-slate-500">Light pruning, tissue analysis, prepare for dormancy.</p>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="economics" class="max-w-6xl mx-auto px-6 pb-16 grid lg:grid-cols-3 gap-8">
+            <article class="lg:col-span-2 glass rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-slate-900">10-year cash flow</h2>
+                    <span class="text-sm text-slate-500">USD/ha (inflation-adjusted)</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cashflowChart"></canvas>
+                </div>
+            </article>
+            <article class="glass rounded-3xl p-6 flex flex-col justify-between">
+                <h3 class="text-xl font-semibold text-slate-900 mb-4">Commercial signals</h3>
+                <div class="space-y-4 text-sm text-slate-600">
+                    <div>
+                        <p class="text-xs uppercase text-slate-500 mb-1">Market share impact</p>
+                        <p class="text-2xl font-bold text-slate-900">+3.4%</p>
+                        <p>Replaces high-end imports in Islamabad & Lahore.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase text-slate-500 mb-1">Value-add</p>
+                        <p class="text-2xl font-bold text-slate-900">12%</p>
+                        <p>Freeze-dried snacks + agritourism experiences.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase text-slate-500 mb-1">Sensitivity</p>
+                        <p class="text-2xl font-bold text-slate-900 text-amber-600">Price -18%</p>
+                        <p>Project remains viable down to PKR 3,350/kg.</p>
+                    </div>
+                </div>
+                <a href="#" class="mt-6 inline-flex items-center text-indigo-600 font-semibold">Open spreadsheet model
+                    <span class="ml-2 text-lg">→</span>
+                </a>
+            </article>
+        </section>
+
+        <section id="risk" class="max-w-6xl mx-auto px-6 pb-20 grid lg:grid-cols-2 gap-8">
+            <article class="glass rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-slate-900">Risk dashboard</h2>
+                    <div class="flex gap-2">
+                        <button class="risk-tab tab-active px-4 py-2 rounded-full text-sm font-semibold" data-target="pests">Pests</button>
+                        <button class="risk-tab tab-inactive px-4 py-2 rounded-full text-sm font-semibold" data-target="diseases">Diseases</button>
+                    </div>
+                </div>
+                <div id="pests" class="risk-panel space-y-4">
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <h3 class="font-semibold text-slate-900">Fruit fly pressure</h3>
+                        <p class="text-sm text-slate-600">Managed via pheromone traps + exclusion netting, weekly scouting.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <h3 class="font-semibold text-slate-900">Bird damage</h3>
+                        <p class="text-sm text-slate-600">Deploy 25 mm netting, acoustic deterrents, situational drones.</p>
+                    </div>
+                </div>
+                <div id="diseases" class="risk-panel space-y-4 hidden">
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <h3 class="font-semibold text-slate-900">Botrytis</h3>
+                        <p class="text-sm text-slate-600">Maintain VSP canopy, remove infected fruit, rotate biofungicides.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <h3 class="font-semibold text-slate-900">Phytophthora root rot</h3>
+                        <p class="text-sm text-slate-600">Use raised beds, drenches with phosphites, precision irrigation.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="glass rounded-3xl p-6">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Mitigation levers</h2>
+                <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-600">
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-xs uppercase text-slate-500 mb-1">Technology</p>
+                        <p class="font-semibold text-slate-900">Sensor-led fertigation</p>
+                        <p>Inline pH + EC sensors calibrate acid dosing, reducing nutrient lock.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-xs uppercase text-slate-500 mb-1">People</p>
+                        <p class="font-semibold text-slate-900">Specialist agronomists</p>
+                        <p>12 visits/year contract ensures pruning, pest, phenology alignment.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-xs uppercase text-slate-500 mb-1">Market</p>
+                        <p class="font-semibold text-slate-900">Direct B2B contracts</p>
+                        <p>Lock in minimum off-take with high-end retailers & airlines.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-4">
+                        <p class="text-xs uppercase text-slate-500 mb-1">Insurance</p>
+                        <p class="font-semibold text-slate-900">Weather-linked cover</p>
+                        <p>Parametric hail & frost cover integrated with Pakistan Re.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-100">
+        <div class="text-center text-xs text-slate-500 py-8">© 2025 Simly Dam Blueberry Lab. Crafted with RegenX.eco</div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('nav-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+            });
+        }
+
+        const soilToggle = document.getElementById('soil-toggle');
+        const standard = document.getElementById('soil-standard');
+        const engineered = document.getElementById('soil-engineered');
+        let engineeredVisible = false;
+        soilToggle.addEventListener('click', () => {
+            engineeredVisible = !engineeredVisible;
+            if (engineeredVisible) {
+                standard.classList.add('hidden');
+                engineered.classList.remove('hidden');
+                soilToggle.textContent = 'Show Native Soil';
+            } else {
+                standard.classList.remove('hidden');
+                engineered.classList.add('hidden');
+                soilToggle.textContent = 'Show Engineered Bed';
+            }
+        });
+
+        const tabs = document.querySelectorAll('.risk-tab');
+        const panels = document.querySelectorAll('.risk-panel');
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((btn) => btn.classList.replace('tab-active', 'tab-inactive'));
+                tab.classList.replace('tab-inactive', 'tab-active');
+                const target = tab.dataset.target;
+                panels.forEach((panel) => {
+                    panel.classList.toggle('hidden', panel.id !== target);
+                });
+            });
+        });
+
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const rain = [68, 52, 61, 89, 102, 141, 220, 265, 158, 62, 34, 48];
+        const temp = [11, 13, 16, 20, 24, 28, 30, 29, 26, 22, 17, 12];
+
+        new Chart(document.getElementById('climateChart'), {
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Rainfall (mm)',
+                        data: rain,
+                        backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                        borderRadius: 6
+                    },
+                    {
+                        type: 'line',
+                        label: 'Avg Temp (°C)',
+                        data: temp,
+                        borderColor: '#10b981',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e2e8f0'
+                        },
+                        ticks: {
+                            color: '#475569'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: false,
+                        grid: {
+                            drawOnChartArea: false
+                        },
+                        ticks: {
+                            color: '#475569'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#475569'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#475569'
+                        }
+                    }
+                }
+            }
+        });
+
+        const years = ['Yr1', 'Yr2', 'Yr3', 'Yr4', 'Yr5', 'Yr6', 'Yr7', 'Yr8', 'Yr9', 'Yr10'];
+        const cashflow = [-38500, -6000, 4200, 18500, 31200, 33400, 35900, 37800, 38950, 40100];
+        new Chart(document.getElementById('cashflowChart'), {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [
+                    {
+                        label: 'Net cashflow (USD)',
+                        data: cashflow,
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99,102,241,0.15)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        grid: {
+                            color: '#e2e8f0'
+                        },
+                        ticks: {
+                            color: '#475569'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#475569'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#475569'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
